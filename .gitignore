@@ -8,3 +8,6 @@ obj/
 # Third-party DLLs (supplied by whoever builds it, never committed)
 *.dll
 __pycache__/
+
+# the FluctlightDB bridge's own Python environment (install-fluctlight.cmd)
+fluctlight/venv/

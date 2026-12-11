@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Optional FluctlightDB memory archive** (`[Mind] FluctlightMemory`, off as it comes; settings version 484). The memories a person loses past their twelve are kept in a FluctlightDB archive on this PC, and with the AI model on, the one that fits the moment is among what they remember in a thought. Needs the small helper in `fluctlight/` running; with it off nothing runs and nothing changes. See `fluctlight/README.md`.
+
+
 ## 0.7.28 (2026-11-12)
 
 **In short, for players:** more life in what people think, what they do with each other, and what you can do for them; nothing needs the AI model, and every new thing has its own switch, on as it comes. People's worries turn day by day (looking back, a hope, the eve), they think of those who aren't there, old memories blur while the worst stay sharp, last night's dream hangs over the morning, the barber hears it all, and the town keeps Easter, the Fourth, Thanksgiving and Christmas. In the street: the schoolteacher and a farming father, election night's brawl, talk on the church steps, the fight at the dance, the town's news passed over the fence, mail day at the depot, and the medicine show's bottle the days after. On J: pay the doctor's call to a feverish child, carry a courting man's note, and a gift that fits from the store. A shrinking town talks of who's leaving, the town's tale says the horse you rode, and who's who goes town by town. With the AI model, it knows each person's week and their people by name, holds a thought that goes against the feeling, and words more of the people near you while it's idle. Talk is unchanged. Install over 0.7.27 as usual; the ini updates itself on the first load (settings version 483), your values kept. Tested offline, including 30 game days on a long-played save, not yet in long play: if anything misbehaves, please send your RealNPCs.log.
