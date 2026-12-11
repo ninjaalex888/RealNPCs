@@ -11,7 +11,7 @@ namespace EnrageWestworld.Core
 {
     public sealed class Settings
     {
-        public const int CurrentVersion = 483;
+        public const int CurrentVersion = 484;
 
         public int SettingsVersion = CurrentVersion;
 
@@ -502,6 +502,8 @@ namespace EnrageWestworld.Core
         public bool DreamsRemembered = true;   // [Mind] with [Features] DiaryDreams: the morning after a dream (5 to 14 o'clock) the dreamer's thoughts go back to it, and count it when it's the same dream again (Core/DreamWake.cs; LIVES item 1d) (settings version 464)
         public bool ModelKnowsLife = true;   // [Mind] with Language: the model is told the worry a person lives through this week (by name, where it stands, today's turn) and up to three of their people (friend, sweetheart, bad blood, feared, a fellow witness), so its thoughts are of their own life (Core/ModelLife.cs; LIVES item 3a) (settings version 474)
         public bool ModelAgrees = true;   // [Mind] with Language: the check holds a model's thought whose plain words go against the feeling the mind gave it (delight for the frightened or grieving, hate for the joyful), and the written line stands in (Core/Language.Agree.cs; LIVES item 3b) (settings version 475)
+        public bool FluctlightMemory = false;   // [Mind] with Language: people's memories are also kept in a FluctlightDB archive on this PC (fluctlight/ bridge), and the one that fits the moment is put among what they remember in the model's prompts (Core/FluctlightMemory.cs; settings version 484)
+        public string FluctlightUrl = "http://127.0.0.1:8793";   // the bridge (fluctlight/start-fluctlight-bridge.cmd); only an address on this PC is used
         public bool ModelIdleReach = true;   // [Mind] with Language: while the model's queue is empty it is asked ahead, every eight seconds, for the person within 20 m asked longest ago (then the nearest), at most once a minute each, so more of the street's thoughts are its own (Core/ModelReach.cs; LIVES item 3c) (settings version 476)
         public bool SurvivorsChanged = true;   // [Mind] one you beat or robbed comes back changed: with friends to get even, with standing for having faced you, or broken and keeping clear (Core/Survivors.cs; FIVEDAY item 21, settings version 273)
         public bool TrustSlow = true;   // [Mind] a wrong of yours undoes three greetings at once, and kindness to someone you wronged counts for less until time and kindness bring them back (Core/Trust.cs; FIVEDAY item 20, settings version 272)
@@ -1126,6 +1128,8 @@ namespace EnrageWestworld.Core
                     log?.Invoke("Settings: thoughts vary over an hour of play now, not a few minutes; new in this version: [Mind] SaidLately (on): the street's talk passes over lines said lately.");
                 if (s.SettingsVersion < 184)
                     log?.Invoke("Settings: new in this version: [Scenes] LawShootsThieves (50): a lawman near may shoot the one who picked your pocket instead of running him down.");
+                if (s.SettingsVersion < 484)
+                    log?.Invoke("Settings: new in this version: [Mind] FluctlightMemory (off): with the AI model on, people's memories are also kept in a FluctlightDB archive on this PC (a small bridge in the fluctlight folder), and the one that fits the moment is among what they remember in a thought.");
                 if (s.SettingsVersion < 483)
                     log?.Invoke("Settings: new in this version: [Features] DreamsWider (on): more dreams in the diaries: four more a feeling.");
                 if (s.SettingsVersion < 482)
@@ -1975,6 +1979,8 @@ namespace EnrageWestworld.Core
             VoiceVolume = Math.Max(10, Math.Min(200, VoiceVolume));
             if (string.IsNullOrWhiteSpace(LanguageModel)) LanguageModel = EnrageWestworld.Core.Language.DefaultModel;
             LanguageUrl = LanguageUrl.Trim().TrimEnd('/');
+            if (string.IsNullOrWhiteSpace(FluctlightUrl)) FluctlightUrl = "http://127.0.0.1:8793";
+            FluctlightUrl = FluctlightUrl.Trim().TrimEnd('/');
             LanguageModel = LanguageModel.Trim();
             WillingSingle = Math.Max(0, Math.Min(100, WillingSingle));
             WillingTaken = Math.Max(0, Math.Min(100, WillingTaken));
@@ -2183,6 +2189,8 @@ namespace EnrageWestworld.Core
             b.AppendLine("DreamsRemembered = " + B(DreamsRemembered) + "   ; with [Features] DiaryDreams on: the morning after someone dreams of a hard thing, from five to two o'clock, their thoughts can go back to the dream (kept to the near side of the street, two cups set out), and count it when it comes again night after night; kept only till the game is reloaded; false: the dreams are in the diaries only");
             b.AppendLine("ModelKnowsLife = " + B(ModelKnowsLife) + "   ; with Language on: the model is told the worry a person is living through this week, by name and where it stands (and today's turn of it), and up to three of their people of the last week by first name and what's between them (a friend, a sweetheart, bad blood, one they fear, one who saw the same killing; in sight or not), so its thoughts are of their own life; false: the model is told as before");
             b.AppendLine("ModelAgrees = " + B(ModelAgrees) + "   ; with Language on: a model's thought whose plain words go against a moderate or strong feeling the mind gave it (\"glad\", \"fine morning\" for someone frightened, angry, ashamed or grieving; \"hate\", \"despair\" for someone joyful, grateful or relieved) is held, and the written line shows instead; a masked fear or grief is left be; false: such a line can show");
+            b.AppendLine("FluctlightMemory = " + B(FluctlightMemory) + "   ; (off; optional) with Language on: people's memories are also kept in a FluctlightDB archive on this PC, so the ones past their twelve aren't lost, and in what the AI model is told about them (thoughts, choices, Talk answers) the one memory that fits the moment (who's in sight, where) is put among what they remember. Needs the small bridge in the fluctlight folder running (fluctlight/README.md); with it off, or the bridge not running, nothing changes and nothing is written");
+            b.AppendLine("FluctlightUrl = " + FluctlightUrl + "   ; where the bridge listens (an address on this PC only)");
             b.AppendLine("ModelIdleReach = " + B(ModelIdleReach) + "   ; with Language on: while the AI model has nothing waiting, every eight seconds the person the mind knows within 20 m who was asked longest ago (never first, then the nearest; at most once a minute) is asked ahead, so more of the thoughts near you come in the model's own words (it was asked ahead only for a fresh feeling); false: as before");
             b.AppendLine("SurvivorsChanged = " + B(SurvivorsChanged) + "   ; someone you beat or robbed and left alive comes back changed, a day on, by who they are: angry and with friends, they bring up to two of them when they call you out (and they fight with them); the bold have more standing for having faced you; the timid are broken by it, never come at you, keep clear and stay home; their thoughts and their friends' say which");
             b.AppendLine("TrustSlow = " + B(TrustSlow) + "   ; trust lost fast, won slow: a shove, a beating, a robbery or a theft of yours takes three greetings' worth off their liking at once, and for 60 days your greetings count for less with them (a fifth the day after, the rest coming back over three weeks, sooner for the forgiving, and with each kindness since). Someone you never wronged: three hellos fill the bar as before");

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Tests for Core/FluctlightMemory.cs and its settings, run on any OS with: dotnet run, from this folder
+       It compiles Core/*.cs only (plain C#, no game DLLs needed), as C# 7.3 like the mod. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>CS0618;CS0168;CS0219;CS0649;CS0414;CS0169;SYSLIB0014</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../addon/EnrageWestworld/Core/*.cs" />
+    <Compile Include="Tests.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../../addon/EnrageWestworld/Data/banks.txt.gz" LogicalName="RealNPCs.banks.txt.gz" />
+  </ItemGroup>
+</Project>
